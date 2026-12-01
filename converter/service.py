@@ -11,7 +11,6 @@ TEMPERATURES = {"C", "F", "K"}
 def convert_temperature(value, source, target):
     if source == target:
         return value
-    # Normalize to Celsius, then convert from Celsius to target.
     if source == "C":
         celsius = value
     elif source == "F":

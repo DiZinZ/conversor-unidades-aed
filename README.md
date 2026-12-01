@@ -35,5 +35,3 @@ docker compose down
 ## Executar sem Docker (opcional)
 Cada serviço possui suas próprias dependências e instruções no Dockerfile. A execução com Docker Compose é a forma recomendada para testar a arquitetura completa.
 
-## Repositório
-Depois de criar um repositório GitHub, envie todos os arquivos deste projeto. Não coloque senhas ou credenciais no repositório.
