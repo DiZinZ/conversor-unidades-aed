@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor de Unidades</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark">↔</div>
+      <p class="eyebrow">FERRAMENTA DE CONVERSÃO</p>
+      <h1>Conversor de Unidades</h1>
+      <p class="subtitle">Converta medidas de forma simples e rápida.</p>
+    </header>
+    <section class="panel">
+      <form method="post">
+        <label for="category">Categoria</label>
+        <select id="category" name="category" onchange="changeUnits()" required>
+          <option value="length" {% if category == 'length' %}selected{% endif %}>Comprimento</option>
+          <option value="mass" {% if category == 'mass' %}selected{% endif %}>Massa / Peso</option>
+          <option value="temperature" {% if category == 'temperature' %}selected{% endif %}>Temperatura</option>
+        </select>
+        <label for="value">Valor</label>
+        <input id="value" name="value" type="number" step="any" value="{{ value }}" placeholder="Digite um valor" required>
+        <div class="units">
+          <div><label for="from_unit">De</label><select id="from_unit" name="from_unit"></select></div>
+          <div class="swap">→</div>
+          <div><label for="to_unit">Para</label><select id="to_unit" name="to_unit"></select></div>
+        </div>
+        <button type="submit">Converter</button>
+      </form>
+      {% if result is not none %}
+      <div class="result">
+        <span>Resultado</span>
+        <strong>{{ result }}</strong>
+        <p>Conversão calculada pelo serviço de conversão.</p>
+      </div>
+      {% endif %}
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </section>
+    <footer>Projeto acadêmico • AED N2 Aplicação na Nuvem</footer>
+  </main>
+<script>
+const unitSets = {
+ length: [["m","Metro"],["km","Quilômetro"],["cm","Centímetro"],["mm","Milímetro"]],
+ mass: [["kg","Quilograma"],["g","Grama"],["mg","Miligrama"],["t","Tonelada"]],
+ temperature: [["C","Celsius"],["F","Fahrenheit"],["K","Kelvin"]]
+};
+const initialFrom = {{ from_unit|tojson }};
+const initialTo = {{ to_unit|tojson }};
+function changeUnits() {
+ const cat = document.getElementById("category").value;
+ const from = document.getElementById("from_unit");
+ const to = document.getElementById("to_unit");
+ from.innerHTML = ""; to.innerHTML = "";
+ unitSets[cat].forEach(([code,label]) => {
+   from.add(new Option(label,code)); to.add(new Option(label,code));
+ });
+ if (cat === {{ category|tojson }}) {
+   if (unitSets[cat].some(x=>x[0]===initialFrom)) from.value=initialFrom;
+   if (unitSets[cat].some(x=>x[0]===initialTo)) to.value=initialTo;
+ }
+}
+changeUnits();
+</script>
+</body>
+</html>
