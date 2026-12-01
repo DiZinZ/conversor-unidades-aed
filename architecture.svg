@@ -1,22 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
-<rect width="900" height="600" fill="#f7f9fc"/>
-<text x="450" y="45" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#17233b">Mapa de Arquitetura — Conversor de Unidades</text>
-<rect x="320" y="85" width="260" height="90" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-<text x="450" y="122" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#17233b">Usuário / Navegador</text>
-<text x="450" y="150" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569">Acessa a URL pública</text>
-<path d="M450 175 V220" stroke="#334155" stroke-width="3" fill="none"/><path d="M442 210 L450 222 L458 210" stroke="#334155" stroke-width="3" fill="none"/>
-<rect x="170" y="225" width="560" height="150" rx="18" fill="#dcecff" stroke="#2d65a5" stroke-width="2"/>
-<text x="450" y="258" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#164778">Nuvem / Docker Compose</text>
-<rect x="205" y="280" width="225" height="75" rx="12" fill="#ffffff" stroke="#2d65a5" stroke-width="2"/>
-<text x="317" y="309" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#17233b">Container 1 — Web</text>
-<text x="317" y="333" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Flask • Interface • HTML/CSS</text>
-<rect x="470" y="280" width="225" height="75" rx="12" fill="#ffffff" stroke="#2d65a5" stroke-width="2"/>
-<text x="582" y="309" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#17233b">Container 2 — API</text>
-<text x="582" y="333" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Flask • Cálculos</text>
-<path d="M430 318 H468" stroke="#334155" stroke-width="3" fill="none"/><path d="M458 310 L470 318 L458 326" stroke="#334155" stroke-width="3" fill="none"/>
-<text x="450" y="405" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Comunicação HTTP pela rede interna do Compose</text>
-<rect x="170" y="440" width="560" height="105" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-<text x="450" y="475" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#17233b">Justificativas</text>
-<text x="450" y="505" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Flask: simples para uma aplicação pequena • Docker: ambiente reproduzível</text>
-<text x="450" y="528" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">2 containers: separação entre interface e serviço de conversão</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs>
+  <style>
+    .title{font:700 38px Arial,sans-serif;fill:#14213d}
+    .subtitle{font:20px Arial,sans-serif;fill:#506078}
+    .head{font:700 24px Arial,sans-serif;fill:#fff}
+    .body{font:18px Arial,sans-serif;fill:#172033}
+    .small{font:16px Arial,sans-serif;fill:#334155}
+    .tiny{font:14px Arial,sans-serif;fill:#334155}
+    .box{stroke-width:2.5;rx:20}
+    .arrow{stroke:#334155;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#334155"/></marker>
+</defs>
+<rect width="1400" height="900" fill="#f7f9fc"/>
+<text x="70" y="70" class="title">Conversor de Unidades — Arquitetura da Aplicação</text>
+<text x="70" y="110" class="subtitle">AED N2 • Aplicação web • Docker • Dois serviços • Deploy em nuvem</text>
+
+<!-- User -->
+<rect x="510" y="150" width="380" height="105" fill="#e8eef8" stroke="#5073a8" class="box"/>
+<text x="700" y="190" text-anchor="middle" class="head" style="fill:#203d68">Usuário / Navegador</text>
+<text x="700" y="225" text-anchor="middle" class="body">Acessa a interface e informa a conversão</text>
+
+<!-- Cloud deploy boundary -->
+<rect x="90" y="300" width="1220" height="340" fill="#eef7ff" stroke="#91b8df" stroke-width="3" rx="28"/>
+<text x="125" y="345" class="head" style="fill:#214e79">Hospedagem Render — serviços Docker publicados</text>
+
+<!-- Web -->
+<rect x="150" y="390" width="440" height="190" fill="#2864a5" stroke="#174a83" class="box"/>
+<text x="370" y="435" text-anchor="middle" class="head">Container 1 — WEB</text>
+<text x="370" y="475" text-anchor="middle" class="body" style="fill:#fff">Flask • Interface HTML/CSS</text>
+<text x="370" y="510" text-anchor="middle" class="body" style="fill:#fff">Recebe formulário e envia requisição</text>
+<text x="370" y="545" text-anchor="middle" class="small" style="fill:#eaf3ff">URL: conversor-unidades-aed3.onrender.com</text>
+
+<!-- API -->
+<rect x="810" y="390" width="440" height="190" fill="#16804b" stroke="#0b6538" class="box"/>
+<text x="1030" y="435" text-anchor="middle" class="head">Container 2 — CONVERTER API</text>
+<text x="1030" y="475" text-anchor="middle" class="body" style="fill:#fff">Flask • Endpoint POST /convert</text>
+<text x="1030" y="510" text-anchor="middle" class="body" style="fill:#fff">Executa cálculos e retorna JSON</text>
+<text x="1030" y="545" text-anchor="middle" class="small" style="fill:#eafff1">URL: conversor-unidades-aed2.onrender.com</text>
+
+<!-- arrows -->
+<path d="M700 255 V365" class="arrow" marker-end="url(#arrow)"/>
+<text x="720" y="290" class="small">HTTPS</text>
+<path d="M590 480 H795" class="arrow" marker-end="url(#arrow)"/>
+<text x="692" y="460" text-anchor="middle" class="small">HTTP • POST /convert</text>
+<path d="M795 530 H590" class="arrow" marker-end="url(#arrow)"/>
+<text x="692" y="558" text-anchor="middle" class="small">JSON com resultado</text>
+
+<!-- Bottom section -->
+<rect x="90" y="690" width="580" height="145" fill="#fff" stroke="#7a91ad" stroke-width="2" rx="18"/>
+<text x="125" y="730" class="head" style="fill:#283f5e">Execução local — Docker Compose</text>
+<text x="125" y="770" class="body">• Constrói os dois Dockerfiles</text>
+<text x="125" y="800" class="body">• Rede interna: web → converter:5001</text>
+<text x="125" y="825" class="small">• Interface disponível em localhost:8080</text>
+
+<rect x="730" y="690" width="580" height="145" fill="#fff" stroke="#7a91ad" stroke-width="2" rx="18"/>
+<text x="765" y="730" class="head" style="fill:#283f5e">Tecnologias utilizadas</text>
+<text x="765" y="770" class="body">Python • Flask • HTML/CSS • Requests</text>
+<text x="765" y="800" class="body">Docker • Docker Compose • GitHub • Render</text>
+<text x="765" y="825" class="small">Separação entre interface e lógica de conversão</text>
 </svg>
